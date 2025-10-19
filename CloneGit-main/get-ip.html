@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lấy IP thực của máy tính</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .ip-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: #495057;
+        }
+
+        .url-display {
+            background: #d1ecf1;
+            border: 2px solid #bee5eb;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #0c5460;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, #17a2b8, #6f42c1);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #155724;
+        }
+
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <div class="heart-decoration">💖</div>
+    <div class="heart-decoration">💕</div>
+    <div class="heart-decoration">💗</div>
+    <div class="heart-decoration">💝</div>
+
+    <div class="container">
+        <h1 class="title">🔍 Lấy IP thực của máy tính</h1>
+        
+        <div class="ip-display">
+            <h3>IP của bạn:</h3>
+            <div id="ipAddress">Đang tải...</div>
+        </div>
+
+        <div class="url-display">
+            <h3>URL để sử dụng trong QR Code:</h3>
+            <div id="qrUrl">Đang tạo...</div>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Lưu ý:</h3>
+            <p>• Đảm bảo điện thoại và máy tính cùng mạng WiFi</p>
+            <p>• Máy chủ phải đang chạy trên port 5500</p>
+            <p>• Cách này chỉ hoạt động tạm thời</p>
+        </div>
+
+        <div class="success">
+            <h3>✅ Hướng dẫn sử dụng:</h3>
+            <p>1. Copy URL ở trên</p>
+            <p>2. Mở <code>qr-generator.html</code></p>
+            <p>3. Paste URL vào ô input</p>
+            <p>4. Tạo QR code mới</p>
+            <p>5. Test trên điện thoại</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <button onclick="copyUrl()" class="btn">
+                <i class="fas fa-copy"></i> Copy URL
+            </button>
+            <a href="qr-generator.html" class="btn btn-success">
+                <i class="fas fa-qrcode"></i> Tạo QR Code
+            </a>
+            <a href="mobile-fix.html" class="btn btn-info">
+                <i class="fas fa-info-circle"></i> Hướng dẫn khác
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Lấy IP thực của máy tính
+        async function getRealIP() {
+            try {
+                // Sử dụng service để lấy IP thực
+                const response = await fetch('https://api.ipify.org?format=json');
+                const data = await response.json();
+                return data.ip;
+            } catch (error) {
+                // Fallback: sử dụng WebRTC để lấy IP local
+                return new Promise((resolve) => {
+                    const pc = new RTCPeerConnection({
+                        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+                    });
+                    
+                    pc.createDataChannel('');
+                    pc.createOffer().then(offer => pc.setLocalDescription(offer));
+                    
+                    pc.onicecandidate = (ice) => {
+                        if (ice && ice.candidate && ice.candidate.candidate) {
+                            const candidate = ice.candidate.candidate;
+                            const ipMatch = candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3})/);
+                            if (ipMatch) {
+                                pc.close();
+                                resolve(ipMatch[1]);
+                            }
+                        }
+                    };
+                    
+                    // Timeout sau 3 giây
+                    setTimeout(() => {
+                        pc.close();
+                        resolve('Không thể lấy IP');
+                    }, 3000);
+                });
+            }
+        }
+
+        // Tạo URL cho QR code
+        function createQRUrl(ip) {
+            const port = window.location.port || '5500';
+            return `http://${ip}:${port}/test.html`;
+        }
+
+        // Copy URL vào clipboard
+        function copyUrl() {
+            const url = document.getElementById('qrUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Đã copy URL vào clipboard!');
+            }).catch(() => {
+                // Fallback cho trình duyệt cũ
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Đã copy URL vào clipboard!');
+            });
+        }
+
+        // Khởi tạo
+        async function init() {
+            try {
+                const ip = await getRealIP();
+                document.getElementById('ipAddress').textContent = ip;
+                
+                const qrUrl = createQRUrl(ip);
+                document.getElementById('qrUrl').textContent = qrUrl;
+            } catch (error) {
+                document.getElementById('ipAddress').textContent = 'Không thể lấy IP';
+                document.getElementById('qrUrl').textContent = 'Vui lòng sử dụng giải pháp khác';
+            }
+        }
+
+        // Chạy khi trang load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>

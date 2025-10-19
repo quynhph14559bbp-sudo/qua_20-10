@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hướng dẫn Deploy lên GitHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 5px solid #ff6b9d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .step h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            background: #ff6b9d;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .step p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .step ul {
+            color: #6c757d;
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .step li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            color: #495057;
+            overflow-x: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, #17a2b8, #6f42c1);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #fd7e14, #e83e8c);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #155724;
+        }
+
+        .url-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+            color: #495057;
+        }
+
+        .heart-decoration {
+            position: fixed;
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .quick-start {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .quick-start h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .quick-start p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .screenshot {
+            background: #f8f9fa;
+            border: 2px dashed #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+            color: #6c757d;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 20px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <div class="heart-decoration">💖</div>
+    <div class="heart-decoration">💕</div>
+    <div class="heart-decoration">💗</div>
+    <div class="heart-decoration">💝</div>
+
+    <div class="container">
+        <h1 class="title">🚀 Deploy lên GitHub Pages</h1>
+        
+        <div class="quick-start">
+            <h3>⚡ Bắt đầu nhanh</h3>
+            <p>Làm theo 4 bước đơn giản để có URL công khai!</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+            <p id="progressText">Bắt đầu: 0/4 bước hoàn thành</p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3>📝 Tạo Repository trên GitHub</h3>
+            <p><strong>Bước 1.1:</strong> Truy cập <a href="https://github.com" target="_blank">github.com</a> và đăng nhập</p>
+            <p><strong>Bước 1.2:</strong> Bấm nút <strong>"New"</strong> hoặc <strong>"+"</strong> → <strong>"New repository"</strong></p>
+            <p><strong>Bước 1.3:</strong> Điền thông tin:</p>
+            <ul>
+                <li><strong>Repository name:</strong> <code>qua-20-10</code> (hoặc tên bạn muốn)</li>
+                <li><strong>Description:</strong> Quà tặng 20/10</li>
+                <li><strong>Public:</strong> ✅ Chọn Public (để miễn phí GitHub Pages)</li>
+                <li><strong>Initialize:</strong> ❌ Bỏ tick "Add a README file"</li>
+            </ul>
+            <p><strong>Bước 1.4:</strong> Bấm <strong>"Create repository"</strong></p>
+            <button onclick="updateProgress(1)" class="btn">✅ Hoàn thành bước 1</button>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3>📤 Upload Code lên GitHub</h3>
+            <p><strong>Cách dễ nhất:</strong></p>
+            <p><strong>Bước 2.1:</strong> Trong repository vừa tạo, bấm <strong>"uploading an existing file"</strong></p>
+            <p><strong>Bước 2.2:</strong> Kéo thả toàn bộ folder <code>CloneGit-main</code> vào vùng upload</p>
+            <p><strong>Bước 2.3:</strong> Viết commit message: <code>Upload qua 20/10</code></p>
+            <p><strong>Bước 2.4:</strong> Bấm <strong>"Commit changes"</strong></p>
+            
+            <div class="warning">
+                <h3>⚠️ Lưu ý:</h3>
+                <p>• Đảm bảo upload tất cả files trong folder</p>
+                <p>• Bao gồm cả thư mục <code>image/</code></p>
+                <p>• File <code>index.html</code> phải ở root folder</p>
+            </div>
+            <button onclick="updateProgress(2)" class="btn">✅ Hoàn thành bước 2</button>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3>🌐 Bật GitHub Pages</h3>
+            <p><strong>Bước 3.1:</strong> Trong repository, bấm tab <strong>"Settings"</strong></p>
+            <p><strong>Bước 3.2:</strong> Cuộn xuống phần <strong>"Pages"</strong> (menu bên trái)</p>
+            <p><strong>Bước 3.3:</strong> Cấu hình Pages:</p>
+            <ul>
+                <li><strong>Source:</strong> Chọn <strong>"Deploy from a branch"</strong></li>
+                <li><strong>Branch:</strong> Chọn <strong>"main"</strong></li>
+                <li><strong>Folder:</strong> Chọn <strong>"/ (root)"</strong></li>
+            </ul>
+            <p><strong>Bước 3.4:</strong> Bấm <strong>"Save"</strong></p>
+            <p><strong>Bước 3.5:</strong> Chờ 2-5 phút để GitHub build</p>
+            
+            <div class="success">
+                <h3>✅ Khi hoàn thành:</h3>
+                <p>URL sẽ là: <code>https://username.github.io/qua-20-10</code></p>
+                <p>Thay <code>username</code> bằng tên GitHub của bạn</p>
+            </div>
+            <button onclick="updateProgress(3)" class="btn">✅ Hoàn thành bước 3</button>
+        </div>
+
+        <div class="step">
+            <div class="step-number">4</div>
+            <h3>🎯 Sử dụng URL mới</h3>
+            <p><strong>Bước 4.1:</strong> Lấy URL GitHub Pages từ Settings → Pages</p>
+            <p><strong>Bước 4.2:</strong> Mở <code>qr-generator.html</code> trên máy tính</p>
+            <p><strong>Bước 4.3:</strong> Thay URL thành URL GitHub Pages</p>
+            <p><strong>Bước 4.4:</strong> Tạo QR code mới</p>
+            <p><strong>Bước 4.5:</strong> Test trên điện thoại</p>
+            
+            <div class="url-display" id="githubUrl">
+                URL GitHub Pages sẽ hiển thị ở đây sau khi hoàn thành bước 3
+            </div>
+            
+            <div class="success">
+                <h3>🎉 Kết quả cuối cùng:</h3>
+                <p>• QR code hoạt động trên mọi thiết bị</p>
+                <p>• Có thể chia sẻ với người thân</p>
+                <p>• Miễn phí và ổn định</p>
+                <p>• Code được lưu trữ an toàn</p>
+            </div>
+            <button onclick="updateProgress(4)" class="btn">✅ Hoàn thành bước 4</button>
+        </div>
+
+        <div class="warning">
+            <h3>🔧 Troubleshooting</h3>
+            <p><strong>GitHub Pages không hiển thị:</strong></p>
+            <ul>
+                <li>Kiểm tra repository có public không</li>
+                <li>Chờ 5-10 phút để GitHub build</li>
+                <li>Kiểm tra Settings → Pages có đúng cấu hình</li>
+            </ul>
+            <p><strong>Trang hiển thị lỗi 404:</strong></p>
+            <ul>
+                <li>Đảm bảo file <code>index.html</code> ở root folder</li>
+                <li>Kiểm tra tên file có đúng không</li>
+                <li>Refresh trang sau vài phút</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="qr-generator.html" class="btn">
+                <i class="fas fa-qrcode"></i> Tạo QR Code
+            </a>
+            <a href="index.html" class="btn btn-success">
+                <i class="fas fa-home"></i> Về trang chủ
+            </a>
+            <a href="DEPLOY-GUIDE.md" class="btn btn-info" target="_blank">
+                <i class="fas fa-book"></i> Hướng dẫn chi tiết
+            </a>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 0;
+
+        function updateProgress(step) {
+            if (step > currentStep) {
+                currentStep = step;
+                const progress = (step / 4) * 100;
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressText').textContent = `Tiến độ: ${step}/4 bước hoàn thành (${Math.round(progress)}%)`;
+                
+                if (step === 3) {
+                    // Giả lập URL GitHub Pages
+                    document.getElementById('githubUrl').innerHTML = 
+                        '<strong>URL GitHub Pages:</strong><br>https://username.github.io/qua-20-10<br><br><em>Thay "username" bằng tên GitHub của bạn</em>';
+                }
+                
+                if (step === 4) {
+                    document.getElementById('progressText').textContent = '🎉 Hoàn thành! Bạn đã có URL công khai!';
+                }
+            }
+        }
+
+        // Auto-update progress based on scroll
+        window.addEventListener('scroll', function() {
+            const steps = document.querySelectorAll('.step');
+            let visibleSteps = 0;
+            
+            steps.forEach((step, index) => {
+                const rect = step.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    visibleSteps = Math.max(visibleSteps, index + 1);
+                }
+            });
+            
+            if (visibleSteps > currentStep) {
+                updateProgress(visibleSteps);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test QR Code - Quà 20/10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-code {
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 107, 157, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #ff6b9d;
+        }
+
+        .info h3 {
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+
+        .info p {
+            color: #6c757d;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <div class="heart-decoration">💖</div>
+    <div class="heart-decoration">💕</div>
+    <div class="heart-decoration">💗</div>
+    <div class="heart-decoration">💝</div>
+
+    <div class="container">
+        <h1 class="title">Test QR Code</h1>
+        
+        <div class="qr-container">
+            <div id="qrcode" class="qr-code"></div>
+        </div>
+
+        <div class="info">
+            <h3>📱 Hướng dẫn test QR Code:</h3>
+            <p>
+                1. Mở camera điện thoại<br>
+                2. Quét mã QR ở trên<br>
+                3. Sẽ chuyển đến trang quà tặng<br>
+                4. Nếu không hoạt động, hãy thử mở trực tiếp link bên dưới
+            </p>
+        </div>
+
+        <a href="test.html" class="btn">🎁 Mở hộp quà trực tiếp</a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Tạo QR code với URL hiện tại
+        const currentUrl = window.location.href.replace('qr-test.html', 'test.html');
+        
+        // Tạo QR code
+        const canvas = document.createElement('canvas');
+        document.getElementById('qrcode').appendChild(canvas);
+        
+        QRCode.toCanvas(canvas, currentUrl, {
+            width: 256,
+            color: {
+                dark: '#d63384',
+                light: '#ffffff'
+            },
+            margin: 2,
+            errorCorrectionLevel: 'M'
+        }, function (error) {
+            if (error) {
+                console.error('Lỗi tạo QR code:', error);
+                document.getElementById('qrcode').innerHTML = '<p style="color: red;">Lỗi tạo QR code</p>';
+            } else {
+                console.log('QR code đã được tạo thành công!');
+            }
+        });
+    </script>
+</body>
+</html>

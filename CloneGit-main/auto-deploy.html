@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Deploy - Tự động Deploy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b9d;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .step h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+
+        .step p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, #17a2b8, #6f42c1);
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #fd7e14, #e83e8c);
+        }
+
+        .url-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+            color: #495057;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #155724;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #d63384;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <div class="heart-decoration">💖</div>
+    <div class="heart-decoration">💕</div>
+    <div class="heart-decoration">💗</div>
+    <div class="heart-decoration">💝</div>
+
+    <div class="container">
+        <h1 class="title">🚀 Auto Deploy</h1>
+        
+        <div class="step">
+            <h3>📋 Bước 1: Chuẩn bị</h3>
+            <p>• Đảm bảo có tài khoản GitHub</p>
+            <p>• Đăng nhập vào GitHub</p>
+            <p>• Chuẩn bị tên repository (ví dụ: qua-20-10)</p>
+        </div>
+
+        <div class="step">
+            <h3>🔗 Bước 2: Tạo Repository</h3>
+            <p>Bấm nút bên dưới để tạo repository mới:</p>
+            <a href="https://github.com/new" target="_blank" class="btn">
+                🆕 Tạo Repository mới
+            </a>
+            <p><small>Repository name: <code>qua-20-10</code> (hoặc tên bạn muốn)</small></p>
+            <p><small>Chọn <strong>Public</strong> để miễn phí GitHub Pages</small></p>
+        </div>
+
+        <div class="step">
+            <h3>📤 Bước 3: Upload Code</h3>
+            <p>Sau khi tạo repository, bấm nút bên dưới để upload:</p>
+            <button onclick="showUploadInstructions()" class="btn btn-success">
+                📁 Hướng dẫn Upload
+            </button>
+            <div id="uploadInstructions" style="display: none; margin-top: 15px;">
+                <p>1. Bấm <strong>"uploading an existing file"</strong></p>
+                <p>2. Kéo thả toàn bộ folder <code>CloneGit-main</code></p>
+                <p>3. Viết commit message: <code>Upload qua 20/10</code></p>
+                <p>4. Bấm <strong>"Commit changes"</strong></p>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🌐 Bước 4: Bật GitHub Pages</h3>
+            <p>Sau khi upload xong, bấm nút bên dưới:</p>
+            <button onclick="showPagesInstructions()" class="btn btn-info">
+                ⚙️ Cấu hình Pages
+            </button>
+            <div id="pagesInstructions" style="display: none; margin-top: 15px;">
+                <p>1. Vào <strong>Settings</strong> → <strong>Pages</strong></p>
+                <p>2. Source: <strong>"Deploy from a branch"</strong></p>
+                <p>3. Branch: <strong>"main"</strong></p>
+                <p>4. Folder: <strong>"/ (root)"</strong></p>
+                <p>5. Bấm <strong>"Save"</strong></p>
+                <p>6. Chờ 2-5 phút để GitHub build</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>🎯 Bước 5: Lấy URL</h3>
+            <p>Sau khi GitHub Pages hoạt động, URL sẽ là:</p>
+            <div class="url-display" id="githubUrl">
+                https://username.github.io/qua-20-10
+            </div>
+            <p><small>Thay <code>username</code> bằng tên GitHub của bạn</small></p>
+        </div>
+
+        <div class="success">
+            <h3>✅ Hoàn thành!</h3>
+            <p>Bây giờ bạn có thể:</p>
+            <p>• Sử dụng URL GitHub Pages trong QR Generator</p>
+            <p>• Chia sẻ QR code với người thân</p>
+            <p>• QR code hoạt động trên mọi thiết bị</p>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Lưu ý quan trọng:</h3>
+            <p>• Repository phải là <strong>Public</strong> để miễn phí GitHub Pages</p>
+            <p>• File <code>index.html</code> phải ở root folder</p>
+            <p>• Chờ 5-10 phút để GitHub build xong</p>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="qr-generator.html" class="btn">
+                <i class="fas fa-qrcode"></i> Tạo QR Code
+            </a>
+            <a href="deploy-helper.html" class="btn btn-info">
+                <i class="fas fa-book"></i> Hướng dẫn chi tiết
+            </a>
+            <a href="index.html" class="btn btn-success">
+                <i class="fas fa-home"></i> Về trang chủ
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function showUploadInstructions() {
+            const instructions = document.getElementById('uploadInstructions');
+            if (instructions.style.display === 'none') {
+                instructions.style.display = 'block';
+            } else {
+                instructions.style.display = 'none';
+            }
+        }
+
+        function showPagesInstructions() {
+            const instructions = document.getElementById('pagesInstructions');
+            if (instructions.style.display === 'none') {
+                instructions.style.display = 'block';
+            } else {
+                instructions.style.display = 'none';
+            }
+        }
+
+        // Auto-generate GitHub URL based on current domain
+        function generateGitHubUrl() {
+            // Lấy tên từ URL hiện tại hoặc prompt user
+            const currentHost = window.location.hostname;
+            let username = 'your-username';
+            
+            // Nếu có thể detect username từ URL
+            if (currentHost.includes('github.io')) {
+                const parts = currentHost.split('.');
+                if (parts.length > 0) {
+                    username = parts[0];
+                }
+            }
+            
+            return `https://${username}.github.io/qua-20-10`;
+        }
+
+        // Update GitHub URL
+        document.getElementById('githubUrl').textContent = generateGitHubUrl();
+    </script>
+</body>
+</html>

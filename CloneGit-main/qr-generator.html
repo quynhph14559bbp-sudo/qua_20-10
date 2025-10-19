@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator - Quà 20/10</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <!-- Fallback QR library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 1.3rem;
+            color: #495057;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.1);
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .qr-container {
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .qr-code {
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .qr-info {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: #6c757d;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+
+        .preview-btn {
+            background: linear-gradient(45deg, #17a2b8, #6f42c1);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .preview-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(23, 162, 184, 0.3);
+        }
+
+        .heart-decoration {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #d63384;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .heart-decoration {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <i class="fas fa-heart heart-decoration"></i>
+    <i class="fas fa-heart heart-decoration"></i>
+    <i class="fas fa-heart heart-decoration"></i>
+    <i class="fas fa-heart heart-decoration"></i>
+
+    <div class="container">
+        <h1 class="title">QR Code Generator</h1>
+        <p class="subtitle">Tạo mã QR để chia sẻ món quà đặc biệt</p>
+        
+        <div class="input-group">
+            <label class="input-label" for="urlInput">
+                <i class="fas fa-link"></i> Nhập URL trang quà tặng:
+            </label>
+            <input 
+                type="url" 
+                id="urlInput" 
+                class="url-input" 
+                placeholder="https://example.com/test.html"
+                value=""
+            >
+        </div>
+
+        <button class="generate-btn" onclick="generateQR()">
+            <i class="fas fa-qrcode"></i> Tạo QR Code
+        </button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Đang tạo QR Code...</p>
+        </div>
+
+        <div class="qr-container" id="qrContainer">
+            <div id="qrcode" class="qr-code"></div>
+            <p class="qr-info">Quét mã QR để mở hộp quà!</p>
+            <button class="download-btn" onclick="downloadQR()">
+                <i class="fas fa-download"></i> Tải xuống
+            </button>
+            <button class="preview-btn" onclick="previewGift()">
+                <i class="fas fa-eye"></i> Xem trước
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Set default URL to current directory
+        const currentUrl = window.location.href.replace('qr-generator.html', 'test.html');
+        document.getElementById('urlInput').value = currentUrl;
+
+        function generateQR() {
+            const urlInput = document.getElementById('urlInput');
+            const qrContainer = document.getElementById('qrContainer');
+            const loading = document.getElementById('loading');
+            
+            if (!urlInput.value.trim()) {
+                alert('Vui lòng nhập URL!');
+                return;
+            }
+
+            if (!checkQRCodeLibrary()) {
+                return;
+            }
+
+            // Show loading
+            loading.style.display = 'block';
+            qrContainer.style.display = 'none';
+
+            // Clear previous QR code
+            document.getElementById('qrcode').innerHTML = '';
+
+            // Generate QR code
+            setTimeout(() => {
+                try {
+                    // Clear previous content
+                    const qrElement = document.getElementById('qrcode');
+                    qrElement.innerHTML = '';
+                    
+                    if (typeof QRCode !== 'undefined') {
+                        // Use main QRCode library
+                        const canvas = document.createElement('canvas');
+                        qrElement.appendChild(canvas);
+                        
+                        QRCode.toCanvas(canvas, urlInput.value, {
+                            width: 256,
+                            color: {
+                                dark: '#d63384',
+                                light: '#ffffff'
+                            },
+                            margin: 2,
+                            errorCorrectionLevel: 'M'
+                        }, function (error) {
+                            loading.style.display = 'none';
+                            if (error) {
+                                alert('Lỗi khi tạo QR Code: ' + error);
+                            } else {
+                                qrContainer.style.display = 'block';
+                            }
+                        });
+                    } else if (typeof qrcode !== 'undefined') {
+                        // Use fallback library
+                        const qr = qrcode(0, 'M');
+                        qr.addData(urlInput.value);
+                        qr.make();
+                        
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        const size = 256;
+                        const cellSize = size / qr.getModuleCount();
+                        
+                        canvas.width = size;
+                        canvas.height = size;
+                        
+                        for (let row = 0; row < qr.getModuleCount(); row++) {
+                            for (let col = 0; col < qr.getModuleCount(); col++) {
+                                ctx.fillStyle = qr.isDark(row, col) ? '#d63384' : '#ffffff';
+                                ctx.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+                            }
+                        }
+                        
+                        qrElement.appendChild(canvas);
+                        loading.style.display = 'none';
+                        qrContainer.style.display = 'block';
+                    } else {
+                        throw new Error('Không tìm thấy thư viện QR Code');
+                    }
+                } catch (error) {
+                    loading.style.display = 'none';
+                    alert('Lỗi khi tạo QR Code: ' + error.message);
+                }
+            }, 500);
+        }
+
+        function downloadQR() {
+            const canvas = document.querySelector('#qrcode canvas');
+            if (canvas) {
+                const link = document.createElement('a');
+                link.download = 'qr-code-qua-20-10.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            }
+        }
+
+        function previewGift() {
+            const url = document.getElementById('urlInput').value;
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Check if QRCode library is loaded
+        function checkQRCodeLibrary() {
+            if (typeof QRCode === 'undefined' && typeof qrcode === 'undefined') {
+                alert('Thư viện QRCode chưa được tải. Vui lòng tải lại trang.');
+                return false;
+            }
+            return true;
+        }
+
+        // Auto-generate QR code when page loads if URL is provided
+        window.addEventListener('load', function() {
+            const urlInput = document.getElementById('urlInput');
+            if (urlInput.value.trim() && checkQRCodeLibrary()) {
+                generateQR();
+            }
+        });
+    </script>
+</body>
+</html>

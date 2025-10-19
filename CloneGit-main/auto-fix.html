@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tự động sửa lỗi QR Code</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            font-family: 'Dancing Script', cursive;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .step {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ff6b9d;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .step h3 {
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+
+        .url-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+            color: #495057;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .btn-info {
+            background: linear-gradient(45deg, #17a2b8, #6f42c1);
+        }
+
+        .warning {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #856404;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            color: #155724;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #d63384;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .heart-decoration {
+            position: fixed;
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .heart-decoration:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .heart-decoration:nth-child(2) {
+            top: 20%;
+            right: 5%;
+            animation-delay: 1s;
+        }
+
+        .heart-decoration:nth-child(3) {
+            bottom: 20%;
+            left: 5%;
+            animation-delay: 2s;
+        }
+
+        .heart-decoration:nth-child(4) {
+            bottom: 10%;
+            right: 5%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart decorations -->
+    <div class="heart-decoration">💖</div>
+    <div class="heart-decoration">💕</div>
+    <div class="heart-decoration">💗</div>
+    <div class="heart-decoration">💝</div>
+
+    <div class="container">
+        <h1 class="title">🔧 Tự động sửa lỗi QR Code</h1>
+
+        <div class="step">
+            <h3>🔍 Bước 1: Đang tìm IP thực của máy tính...</h3>
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Đang tải...</p>
+            </div>
+            <div id="ipResult" style="display: none;">
+                <div class="url-display" id="ipAddress">Đang tải...</div>
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>📱 Bước 2: URL để sử dụng trong QR Code</h3>
+            <div class="url-display" id="qrUrl">Đang tạo...</div>
+            <button onclick="copyUrl()" class="btn">
+                📋 Copy URL này
+            </button>
+        </div>
+
+        <div class="step">
+            <h3>🎯 Bước 3: Hướng dẫn sử dụng</h3>
+            <p>1. Copy URL ở trên</p>
+            <p>2. Mở <code>qr-generator.html</code> trên máy tính</p>
+            <p>3. Paste URL vào ô input</p>
+            <p>4. Bấm "Tạo QR Code"</p>
+            <p>5. Test QR code trên điện thoại</p>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ Lưu ý quan trọng:</h3>
+            <p>• Đảm bảo điện thoại và máy tính cùng mạng WiFi</p>
+            <p>• Máy chủ phải đang chạy (Live Server hoặc tương tự)</p>
+            <p>• Cách này chỉ hoạt động trong mạng nội bộ</p>
+        </div>
+
+        <div class="success">
+            <h3>✅ Nếu vẫn không hoạt động:</h3>
+            <p>Hãy sử dụng <strong>Netlify</strong> để upload lên internet:</p>
+            <a href="https://app.netlify.com/drop" target="_blank" class="btn btn-success">
+                🚀 Upload lên Netlify
+            </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="qr-generator.html" class="btn">
+                <i class="fas fa-qrcode"></i> Tạo QR Code
+            </a>
+            <a href="simple-test.html" class="btn btn-info">
+                <i class="fas fa-mobile-alt"></i> Test trên điện thoại
+            </a>
+            <a href="index.html" class="btn btn-success">
+                <i class="fas fa-home"></i> Về trang chủ
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Lấy IP thực của máy tính
+        async function getRealIP() {
+            try {
+                // Thử lấy IP từ WebRTC
+                return new Promise((resolve) => {
+                    const pc = new RTCPeerConnection({
+                        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+                    });
+                    
+                    pc.createDataChannel('');
+                    pc.createOffer().then(offer => pc.setLocalDescription(offer));
+                    
+                    pc.onicecandidate = (ice) => {
+                        if (ice && ice.candidate && ice.candidate.candidate) {
+                            const candidate = ice.candidate.candidate;
+                            const ipMatch = candidate.match(/([0-9]{1,3}(\.[0-9]{1,3}){3})/);
+                            if (ipMatch && !ipMatch[1].startsWith('127.') && !ipMatch[1].startsWith('169.254.')) {
+                                pc.close();
+                                resolve(ipMatch[1]);
+                            }
+                        }
+                    };
+                    
+                    // Timeout sau 5 giây
+                    setTimeout(() => {
+                        pc.close();
+                        resolve('Không thể lấy IP');
+                    }, 5000);
+                });
+            } catch (error) {
+                return 'Không thể lấy IP';
+            }
+        }
+
+        // Tạo URL cho QR code
+        function createQRUrl(ip) {
+            const port = window.location.port || '5500';
+            return `http://${ip}:${port}/test.html`;
+        }
+
+        // Copy URL vào clipboard
+        function copyUrl() {
+            const url = document.getElementById('qrUrl').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ Đã copy URL vào clipboard!\n\nBây giờ bạn có thể:\n1. Mở qr-generator.html trên máy tính\n2. Paste URL này vào ô input\n3. Tạo QR code mới');
+            }).catch(() => {
+                // Fallback cho trình duyệt cũ
+                const textArea = document.createElement('textarea');
+                textArea.value = url;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ Đã copy URL vào clipboard!');
+            });
+        }
+
+        // Khởi tạo
+        async function init() {
+            try {
+                const ip = await getRealIP();
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('ipResult').style.display = 'block';
+                document.getElementById('ipAddress').textContent = ip;
+                
+                const qrUrl = createQRUrl(ip);
+                document.getElementById('qrUrl').textContent = qrUrl;
+                
+                if (ip === 'Không thể lấy IP') {
+                    document.getElementById('qrUrl').innerHTML = 
+                        '<span style="color: red;">Không thể lấy IP. Hãy sử dụng Netlify!</span>';
+                }
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('ipResult').style.display = 'block';
+                document.getElementById('ipAddress').textContent = 'Lỗi: ' + error.message;
+                document.getElementById('qrUrl').innerHTML = 
+                    '<span style="color: red;">Có lỗi xảy ra. Hãy sử dụng Netlify!</span>';
+            }
+        }
+
+        // Chạy khi trang load
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
